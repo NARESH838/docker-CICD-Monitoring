@@ -1,128 +1,84 @@
-# docker-demo-with-cicd
+# Flask Docker Application with Prometheus and Grafana Monitoring
 
-A simple web application built using Python Flask ,containerized using Docker and Added CICD.
+## Project Overview
 
-This project demonstrates how a Flask application can be packaged and run inside a Docker container.
+This project demonstrates how to containerize a Python Flask application using Docker and monitor Docker containers using Prometheus, cAdvisor and Grafana.
+
+Docker Compose is used to build and run the application and monitoring services together.
+
+## Architecture
+
+          Flask Application
+             Port 5000
+                 |
+             Docker
+                 |
+              cAdvisor Port 8081
+                 |
+             Prometheus Port 9090
+                 |
+              Grafana
+             Port 3000
 
 ## Technologies Used
 
-* Python
-* Flask
-* HTML
-* Docker
-* Git
-* GitHub
-* GitHub Actions
+- Python and Flask
+- Docker
+- Docker Compose
+- GitHub Actions
+- Prometheus
+- cAdvisor
+- Grafana
 
-## Project Structure
+## Features
 
-docker-flask-app/
-│
-├── app.py
-├── requirements.txt
-├── Dockerfile
-├── .dockerignore
-├── .gitignore
-├── README.md
-│
-├── .github/workflows
-│   └── action/yml
+- Containerized Flask web application.
+- Automated image build using Docker Compose.
+- Multiple services managed through Docker Compose.
+- Container metrics collected using cAdvisor.
+- Prometheus used for metrics collection.
+- Grafana used for metrics visualization.
+- Monitoring of CPU, memory and network usage.
 
-## How It Works
+## Project Setup
 
-The application uses Flask to serve a web page.
-
-Docker packages the Flask application together with its dependencies into a Docker image.
-
-The Docker container runs the application and maps container port `5005` to port `5000` on the host machine.
-
-Browser
-   |
-   | http://localhost:5005
-   |
-Docker Container
-   |
-Flask Application
-   |
-HTML 
-
-## Run the Project Locally
-
-### 1. Clone the repository
-
-
-git clone https://github.com/NARESH838/docker-demo-with-cicd.git
-
+Clone the repository:
+git clone https://github.com/NARESH838/docker-CICD-Monitoring.git
 
 Move into the project directory:
+ls
+cd docker1-web
 
+Build and start the containers:
+docker compose up -d --build
 
-cd docker1-app
+Check running containers:
+docker compose ps
 
+## Access Services
 
-### 2. Build the Docker image
+| Service | URL |
+|---|---|
+| Flask | http://localhost:5000 |
+| cAdvisor | http://localhost:8081 |
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3000 |
 
+## Monitoring
 
-docker build -t flask-docker-app .
+Prometheus collects container metrics from cAdvisor.
 
-### 3. Run the container
+Grafana uses Prometheus as its data source to visualize container metrics.
 
+## Stop the Containers
 
-docker run -d -p 5000:5000 --name flask-container flask-docker-app
+docker compose down
 
+## Learning Outcomes
 
-### 4. Open the application
+- Understanding Docker image building and containers.
+- Managing multiple services with Docker Compose.
+- Understanding Prometheus metrics collection.
+- Monitoring Docker containers using cAdvisor.
+- Creating monitoring dashboards using Grafana.
 
-Open the following URL in your browser:
-
-
-http://localhost:5000
-
-
-## Docker Commands Used
-
-Build the image:
-
-
-docker build -t flask-docker-app .
-
-
-Run the container:
-
-
-docker run -d -p 5000:5000 --name flask-container flask-docker-app
-
-
-View running containers:
-
-
-docker ps
-
-
-View application logs:
-
-
-docker logs flask-container
-
- Also using docker hub 
-
- docker pull nareshnb357/cicd-demo
-
- docker run -d -p 5000:5000 --name conatiner-name nareshnb357/cicd-demo
-
-## What I Learned
-
-Through this project, I practiced:
-
-* Creating a Flask web application
-* Using Flask templates
-* Creating a Dockerfile
-* Building Docker images
-* Running Docker containers
-* Port mapping
-* Using `.dockerignore`
-* Using Git and GitHub for version control
-* cicd using github actions
-
-## Author
-Naresh 
